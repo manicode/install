@@ -16,7 +16,7 @@ It asks for your Manicode API key once per machine. To skip the prompt, export `
 
 It writes:
 
-- `~/.local/bin/forge`: the `forge` command. If `~/.local/bin` isn't on your PATH, the installer prints the line to add. If another tool's `forge` is already there, the install stops without changing it.
+- `~/.local/bin/forge`: the `forge` command, downloaded from the latest [manicode/forge-cli](https://github.com/manicode/forge-cli/releases) release. If another tool's `forge` is already there, the install stops without changing it.
 - `~/.config/forge/api-key`: your API key, readable only by you. Every repo on this machine uses it.
 - `.claude/settings.json`: the `manicode` marketplace, `forge@manicode` enabled, and a hook that installs the plugin in each teammate's first chat.
 - `.claude/rules/forge/`: the prompts for the repo's stack, so your first chat has them. Not checked in.
