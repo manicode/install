@@ -12,7 +12,7 @@
 set -euo pipefail
 
 # Each step's result: [DONE] in green on stdout, [FAILED] in red on stderr,
-# colored only on a terminal without NO_COLOR. step-result.js matches these.
+# colored only on a terminal without NO_COLOR. cli/step-result.js matches these.
 done_step() {
   if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
     printf '\033[32m[DONE]\033[0m %s\n' "$*"
