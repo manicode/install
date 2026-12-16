@@ -6,8 +6,8 @@
 #   curl -fsSL https://raw.githubusercontent.com/manicode/install/main/install.sh | bash
 #
 # It downloads the forge command from the latest release on
-# manicode/forge-cli. The plugin setup and the prompts are the installed
-# forge command's `install-plugin` and `install-prompts`.
+# manicode/forge-cli. The repo setup and the prompts are the installed
+# forge command's `init` and `install-prompts`.
 
 set -euo pipefail
 
@@ -97,7 +97,7 @@ install_cli
 # By full path, so another tool's forge earlier on PATH never runs. Stdin is
 # this script under `curl | bash`, so the command gets none; its key prompt
 # reads the terminal directly.
-"$CLI_PATH" install-plugin </dev/null
+"$CLI_PATH" init </dev/null
 
 # Claude Code reads rule files before SessionStart hooks run, so the hook's
 # first write would only reach the second chat. A failure only warns: the
