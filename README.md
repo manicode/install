@@ -18,32 +18,20 @@ It writes:
 
 - `~/.local/bin/forge`: the `forge` command, downloaded from the latest [manicode/forge-cli](https://github.com/manicode/forge-cli/releases) release. If another tool's `forge` is already there, the install stops without changing it.
 - `~/.config/forge/api-key`: your API key, readable only by you. Every repo on this machine uses it.
-- `.claude/settings.json`: the `manicode` marketplace, `forge@manicode` enabled, and a hook that installs the plugin in each teammate's first chat.
+- `.claude/settings.json`: a `SessionStart` hook that runs `forge install-prompts --hook` at the start of each chat, to keep the prompts current.
 - `.claude/rules/forge/`: the prompts for the repo's stack, so your first chat has them. Not checked in.
 
 Check in `.claude/settings.json`. Re-running it is safe.
 
-To set up another repo, run `forge install-plugin` in it.
+To set up another repo, run `forge init` in it.
 
 Each teammate can run the command to save their API key and get the prompts.
 
 ## Updates
 
-The plugin updates itself (`autoUpdate` in the marketplace entry). To update by hand instead, delete `autoUpdate` before checking in. To pin a version, add a `"ref"` branch or tag to the marketplace source, or point the source at your own mirror.
-
-## Opting out
-
-To turn forge off on one machine, add this to the repo's `.claude/settings.local.json`:
-
-```json
-{
-  "enabledPlugins": {
-    "forge@manicode": false
-  }
-}
-```
+To update the `forge` command to the latest release, run `forge update`.
 
 ## Uninstall
 
-1. Remove from the repo's `.claude/settings.json`: `extraKnownMarketplaces.manicode`, `enabledPlugins["forge@manicode"]`, and the `SessionStart` entry whose command adds `manicode/external-claude-code-plugins`.
-2. On each machine: `claude plugin uninstall forge@manicode --scope local`, and delete `~/.local/bin/forge` and `~/.config/forge/api-key`.
+1. Remove from the repo's `.claude/settings.json` the `SessionStart` entry whose command runs `install-prompts --hook`.
+2. On each machine, delete `~/.local/bin/forge` and `~/.config/forge/api-key`.
